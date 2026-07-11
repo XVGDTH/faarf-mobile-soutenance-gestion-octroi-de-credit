@@ -162,60 +162,6 @@ class _LoginState extends State<Login> with TickerProviderStateMixin {
     super.dispose();
   }
 
-  // ─────────────────────────────────────────
-  //  LOGIQUE DE CONNEXION
-  //
-  //  • Les données venant de prefill (inscription)
-  //    sont la "source de vérité" temporaire.
-  //  • Si username ET password correspondent
-  //    → redirect Home
-  //  • Sinon → SnackBar d'erreur
-  //
-  //  ⚠️ TODO: Remplacer la comparaison locale
-  //     par votre appel API d'authentification.
-  // ─────────────────────────────────────────
-
-  // void _handleLogin() async {
-  //   FocusScope.of(context).unfocus();
-  //   if (!_formKey.currentState!.validate()) return;
-
-  //   final String enteredUsername = _usernameCtrl.text.trim();
-  //   final String enteredPassword = _passwordCtrl.text;
-
-  //   // ✅ Vérification contre le stockage persistant
-  //   final bool isValid = await AuthService.verifyCredentials(
-  //     username: enteredUsername,
-  //     password: enteredPassword,
-  //   );
-
-  //   if (isValid) {
-  //     _showSuccessSnackBar();
-  //     Future.delayed(const Duration(milliseconds: 1200), () {
-  //       if (!mounted) return;
-  //       Navigator.of(context).pushAndRemoveUntil(
-  //         PageRouteBuilder(
-  //           pageBuilder: (_, animation, __) => const Home(),
-  //           transitionsBuilder: (_, animation, __, child) => FadeTransition(
-  //             opacity: CurvedAnimation(parent: animation, curve: Curves.easeIn),
-  //             child: child,
-  //           ),
-  //           transitionDuration: const Duration(milliseconds: 600),
-  //         ),
-  //         (route) => false,
-  //       );
-  //     });
-  //   } else {
-  //     // Détecter lequel est incorrect
-  //     final storedUsername = await AuthService.getUsername();
-  //     final bool usernameExists = enteredUsername == storedUsername;
-  //     _showErrorSnackBar(
-  //       enteredUsername,
-  //       enteredPassword,
-  //       usernameExists: usernameExists,
-  //     );
-  //   }
-  // }
-
   void _handleLogin() async {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;

@@ -64,7 +64,7 @@ class _SignatureContratState extends State<SignatureContrat> {
                   ),
                   SizedBox(height: 10),
                   Text(
-                    "Veuillez signer dans le cadre ci-dessous pour valider votre demande de prêt.",
+                    "Veuillez signer dans le cadre ci-dessous pour valider votre demande de rendez-vous.",
                     textAlign: TextAlign.center,
                     style: TextStyle(color: AppColors.blanc, fontSize: 13),
                   ),
@@ -91,14 +91,14 @@ class _SignatureContratState extends State<SignatureContrat> {
                         Icon(Icons.description_outlined, color: Colors.blue),
                         SizedBox(width: 10),
                         Text(
-                          "Contrat de Prêt n°88291",
+                          "Contrat n°88291",
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ],
                     ),
                     const Divider(height: 25),
                     _buildLegalText(
-                      "En signant ce document, je reconnais avoir pris connaissance des conditions générales de vente et m'engage à rembourser les sommes dues selon l'échéancier établi.",
+                      "En signant ce document, je reconnais avoir pris connaissance des conditions générales du FAARF et m'engage à rembourser les sommes dues selon l'échéancier établi.",
                     ),
                   ],
                 ),

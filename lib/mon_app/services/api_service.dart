@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter/foundation.dart'; // ← Ajoute cette ligne
 
 class ApiService {
   // ══════════════════════════════════════════
@@ -235,30 +236,6 @@ class ApiService {
     return jsonDecode(response.body);
   }
 
-  // ══════════════════════════════════════════
-  //  DEMANDE DE PRÊT
-  // ══════════════════════════════════════════
-
-  /// ÉTAPE 1 — Initier la demande
-  // static Future<Map<String, dynamic>> initierDemande({
-  //   required double montant,
-  //   required int duree,
-  //   required String typeActeur,
-  //   required double fraisDossier,
-  //   required double assurance,
-  //   required double interet,
-  //   required double montantTotal,
-  //   required double mensualite,
-  // }) async {
-  //   final headers = await _authHeaders();
-  //   final response = await http.post(
-  //     Uri.parse('$baseUrl/prets/initier'),
-  //     headers: headers,
-  //     body: jsonEncode({'montant': montant, 'duree': duree}),
-  //   );
-  //   return jsonDecode(response.body);
-  // }
-
   static Future<Map<String, dynamic>> initierDemande({
     required double montant,
     required int duree,
@@ -287,65 +264,6 @@ class ApiService {
     return jsonDecode(response.body);
   }
 
-  /// ÉTAPE 2 — Upload documents (compatible Web + Mobile)
-  // static Future<Map<String, dynamic>> uploadDocumentsWeb({
-  //   required int demandeId,
-  //   required PlatformFile pieceIdentite,
-  //   required PlatformFile justificatifDomicile,
-  //   required PlatformFile rib,
-  //   required PlatformFile bulletinSalaire,
-  // }) async {
-  //   final token = await getToken();
-  //   final request = http.MultipartRequest(
-  //     'POST',
-  //     Uri.parse('$baseUrl/prets/$demandeId/documents'),
-  //   );
-
-  //   request.headers['Authorization'] = 'Bearer $token';
-  //   request.headers['Accept'] = 'application/json';
-
-  //   // ✅ Sur Web : utiliser bytes au lieu de path
-  //   request.files.add(
-  //     http.MultipartFile.fromBytes(
-  //       'piece_identite',
-  //       pieceIdentite.bytes!,
-  //       filename: pieceIdentite.name,
-  //     ),
-  //   );
-  //   request.files.add(
-  //     http.MultipartFile.fromBytes(
-  //       'justificatif_domicile',
-  //       justificatifDomicile.bytes!,
-  //       filename: justificatifDomicile.name,
-  //     ),
-  //   );
-  //   request.files.add(
-  //     http.MultipartFile.fromBytes('rib', rib.bytes!, filename: rib.name),
-  //   );
-  //   request.files.add(
-  //     http.MultipartFile.fromBytes(
-  //       'bulletin_salaire',
-  //       bulletinSalaire.bytes!,
-  //       filename: bulletinSalaire.name,
-  //     ),
-  //   );
-
-  //   final streamedResponse = await request.send();
-  //   final response = await http.Response.fromStream(streamedResponse);
-  //   return jsonDecode(response.body);
-  // }
-
-  // ══════════════════════════════════════════
-  //  ÉTAPE 2A — Upload Individuel
-  // ══════════════════════════════════════════
-  /// The above code snippet appears to be a Dart function signature for uploading individual documents.
-  /// The function is named `uploadDocumentsIndividuel` and it is expected to return a `Future` that
-  /// resolves to a `Map` with keys of type `String` and values of type `dynamic`. The function likely
-  /// takes some parameters (which are currently represented by the placeholder `r`), but the actual
-  /// implementation details are missing.
-  ///
-  // ══════════════════════════════════════════
-  //  UPLOAD INDIVIDUEL
   //  POST /api/prets/{id}/documents/individuel
   // ══════════════════════════════════════════
   static Future<Map<String, dynamic>> uploadDocumentsIndividuel({
@@ -565,5 +483,63 @@ class ApiService {
       headers: headers,
     );
     return jsonDecode(response.body);
+  }
+
+  // laison du chatbot
+
+  // ══════════════════════════════════════════
+  //  CHATBOT FAARF — Appel FastAPI + Groq + MongoDB
+  // ══════════════════════════════════════════
+
+  // URL du bot (change facilement selon la plateforme)
+  static const String botBaseUrl =
+      'http://127.0.0.1:8006/api'; // Pour Flutter Web (Chrome)
+  // static const String botBaseUrl =
+  //     'http://10.0.2.2:8000/api'; // Pour émulateur Android
+  // static const String botBaseUrl = 'http://192.168.1.XXX:8000/api'; // Pour téléphone physique
+
+  /// 🤖 CHATBOT FAARF
+  static Future<Map<String, dynamic>> chatAvecBot({
+    required String message,
+    List<Map<String, String>> history = const [],
+  }) async {
+    try {
+      debugPrint('[ChatBot] Appel vers : $botBaseUrl/chat');
+      debugPrint('[ChatBot] Message: $message');
+
+      final response = await http
+          .post(
+            Uri.parse('$botBaseUrl/chat'),
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+            },
+            body: jsonEncode({'message': message, 'history': history}),
+          )
+          .timeout(const Duration(seconds: 30));
+
+      debugPrint('[ChatBot] Status code reçu: ${response.statusCode}');
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(utf8.decode(response.bodyBytes));
+        debugPrint('[ChatBot] Réponse reçue avec succès');
+
+        return {
+          'success': true,
+          'response': data['response'] ?? data['message'] ?? '',
+        };
+      } else {
+        debugPrint(
+          '[ChatBot] Erreur serveur: ${response.statusCode} - ${response.body}',
+        );
+        return {
+          'success': false,
+          'response': 'Erreur du serveur (${response.statusCode})',
+        };
+      }
+    } catch (e) {
+      debugPrint('[ChatBot] ERREUR complète: $e');
+      return {'success': false, 'response': ''};
+    }
   }
 }

@@ -117,7 +117,7 @@ class _PrendreCreditState extends State<PrendreCredit> {
         backgroundColor: AppColors.bordeaux,
         elevation: 0,
         title: const Text(
-          "Demander un prêt",
+          "Demander un rende-vous",
           style: TextStyle(color: AppColors.blanc),
         ),
         actions: [

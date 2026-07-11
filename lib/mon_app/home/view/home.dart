@@ -607,118 +607,6 @@ class _HomeState extends State<Home> {
   String _formatCFA(double v) =>
       '${v.toStringAsFixed(0).replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (m) => '${m[1]} ')} fcfa';
 
-  // 🆕 OPÉRATIONS FACTICES RÉALISTES
-  // List<Widget> _buildCreditOperations() {
-  //   final List<Map<String, String>> operations = [
-  //     // ← Typé explicitement
-  //     {
-  //       "icon": "Icons.add",
-  //       "title": "Prise de crédit ",
-  //       "date": "Aujourd'hui 14:30",
-  //       "montant": "+100 000,00 fcfa",
-  //       "gestionnaire": "Mme Fatimata",
-  //     },
-  //     {
-  //       "icon": "Icons.payment",
-  //       "title": "Remboursement partiel",
-  //       "date": "20/12/2025 09:15",
-  //       "montant": "-59 450,00 fcfa",
-  //       "gestionnaire": "Mme. Kaboré",
-  //     },
-  //     {
-  //       "icon": "Icons.trending_up",
-  //       "title": "Remboursement partiel",
-  //       "date": "31/01/2026 11:20",
-  //       "montant": "-25 000,00 fcfa",
-  //       "gestionnaire": "Mlle Aïcha",
-  //     },
-  //     {
-  //       "icon": "Icons.account_balance",
-  //       "title": "Remboursement partiel",
-  //       "date": "15/02 16:45",
-  //       "montant": "-10 000,00 fcfa",
-  //       "gestionnaire": "M. Traoré",
-  //     },
-  //   ];
-
-  //   return operations
-  //       .map(
-  //         (op) => Padding(
-  //           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-  //           child: Container(
-  //             padding: const EdgeInsets.all(15),
-  //             decoration: BoxDecoration(
-  //               color: AppColors.blanc,
-  //               borderRadius: BorderRadius.circular(15),
-  //               boxShadow: [
-  //                 BoxShadow(
-  //                   color: Colors.black.withOpacity(0.05),
-  //                   blurRadius: 5,
-  //                 ),
-  //               ],
-  //             ),
-  //             child: Row(
-  //               children: [
-  //                 Container(
-  //                   padding: const EdgeInsets.all(10),
-  //                   decoration: BoxDecoration(
-  //                     color: AppColors.bordeaux.withOpacity(0.1),
-  //                     borderRadius: BorderRadius.circular(10),
-  //                   ),
-  //                   child: Icon(
-  //                     _getIconFromString(op["icon"]!), // ← Conversion icon
-  //                     color: AppColors.bordeaux,
-  //                     size: 24,
-  //                   ),
-  //                 ),
-  //                 const SizedBox(width: 15),
-  //                 Expanded(
-  //                   child: Column(
-  //                     crossAxisAlignment: CrossAxisAlignment.start,
-  //                     children: [
-  //                       Text(
-  //                         op["title"]!, // ← Maintenant typé String
-  //                         style: const TextStyle(
-  //                           fontWeight: FontWeight.w600,
-  //                           fontSize: 15,
-  //                         ),
-  //                       ),
-  //                       Text(
-  //                         op["date"]!, // ← Maintenant typé String
-  //                         style: TextStyle(
-  //                           color: Colors.grey[600],
-  //                           fontSize: 13,
-  //                         ),
-  //                       ),
-  //                     ],
-  //                   ),
-  //                 ),
-  //                 Column(
-  //                   crossAxisAlignment: CrossAxisAlignment.end,
-  //                   children: [
-  //                     Text(
-  //                       op["montant"]!, // ← Maintenant typé String
-  //                       style: TextStyle(
-  //                         fontSize: 16,
-  //                         fontWeight: FontWeight.bold,
-  //                         color: op["montant"]!.startsWith("+")
-  //                             ? Colors.green[700]
-  //                             : Colors.red[700],
-  //                       ),
-  //                     ),
-  //                     Text(
-  //                       op["gestionnaire"]!, // ← Maintenant typé String
-  //                       style: TextStyle(color: Colors.grey[600], fontSize: 12),
-  //                     ),
-  //                   ],
-  //                 ),
-  //               ],
-  //             ),
-  //           ),
-  //         ),
-  //       )
-  //       .toList();
-  // }
   // /
   List<Widget> _buildCreditOperations() {
     // ── Loading ──
@@ -830,7 +718,7 @@ class _HomeState extends State<Home> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Demande de prêt',
+                      'Demande de rendez-vous',
                       style: const TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 14,

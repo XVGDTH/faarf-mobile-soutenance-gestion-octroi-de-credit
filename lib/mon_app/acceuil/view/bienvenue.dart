@@ -28,6 +28,11 @@ class AppColors {
 
   // ── Blanc ─────────────────────────────────
   static const Color blanc = Color(0xFFFFFFFF);
+  // ── Famille gris ─────────────────────────
+  static const Color grisClair = Color(0xFFF5F5F5);
+  //
+  static const Color border = Color(0xFFEEEEEE);
+  static const Color grisFonce = Color(0xFF333333);
 }
 
 class Acceuil extends StatefulWidget {
